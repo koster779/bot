@@ -2,8 +2,9 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-// API URL (замени на свой сервер)
-const API_URL = 'http://localhost:3000/api';
+// API URL - автоматически определяется или используется из параметров
+const urlParams = new URLSearchParams(window.location.search);
+const API_URL = urlParams.get('api') || 'https://your-ngrok-url.ngrok-free.app/api';
 
 let userData = null;
 let currentOpponent = null;
